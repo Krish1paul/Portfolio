@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+	:root {
+		/* Data Observatory Dark Theme */
+		--background: 226 35% 5%;     /* #060A12 deep midnight */
+		--foreground: 210 30% 93%;    /* Crisp pale light */
+
+		--card: 224 30% 8%;           /* #0C1220 charcoal surface */
+		--card-foreground: 210 30% 93%;
+
+		--popover: 226 35% 6%;
+		--popover-foreground: 210 30% 93%;
+
+		/* Primary: Electric Cyan */
+		--primary: 188 95% 55%;       /* #07CFF5 */
+		--primary-foreground: 226 35% 5%;
+
+		/* Secondary: Soft Violet */
+		--secondary: 258 75% 65%;     /* #8B5CF6 */
+		--secondary-foreground: 226 35% 5%;
+
+		/* Accent: Teal */
+		--accent: 173 78% 42%;        /* #14B8A6 */
+		--accent-foreground: 210 30% 93%;
+
+		--muted: 224 25% 12%;         /* #131B2E */
+		--muted-foreground: 215 18% 55%; /* #8492A6 */
+
+		--destructive: 0 84% 60%;
+		--destructive-foreground: 0 0% 100%;
+
+		--border: 220 25% 13%;
+		--input: 220 25% 13%;
+		--ring: 188 95% 55%;
+
+		--radius: 0.75rem;
+	}
+
+	* {
+		border-color: rgba(255, 255, 255, 0.07);
+	}
+
+	html {
+		scroll-behavior: smooth;
+		background-color: #060A12;
+		color: #E2ECF5;
+		color-scheme: dark;
+	}
+
+	body {
+		background-color: #060A12;
+		color: #E2ECF5;
+		font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+		font-feature-settings: "rlig" 1, "calt" 1;
+		overflow-x: hidden;
+	}
+
+	.font-mono, code, pre {
+		font-family: 'JetBrains Mono', 'Fira Code', monospace;
+	}
+
+	/* Observatory Scrollbar */
+	::-webkit-scrollbar {
+		width: 6px;
+		height: 6px;
+	}
+	::-webkit-scrollbar-track {
+		background: #060A12;
+	}
+	::-webkit-scrollbar-thumb {
+		background: rgba(7, 207, 245, 0.2);
+		border-radius: 4px;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: rgba(7, 207, 245, 0.45);
+	}
+}
+
+@layer components {
+	.container {
+		@apply px-4 md:px-6 lg:px-8 mx-auto max-w-[1340px];
+	}
+
+	/* ── Observatory Grid ── */
+	.obs-grid {
+		background-image:
+			linear-gradient(to right, rgba(7, 207, 245, 0.025) 1px, transparent 1px),
+			linear-gradient(to bottom, rgba(7, 207, 245, 0.025) 1px, transparent 1px);
+		background-size: 48px 48px;
+	}
+
+	.obs-grid-fine {
+		background-image:
+			linear-gradient(to right, rgba(139, 92, 246, 0.02) 1px, transparent 1px),
+			linear-gradient(to bottom, rgba(139, 92, 246, 0.02) 1px, transparent 1px);
+		background-size: 16px 16px;
+	}
+
+	/* ── Glass Data Panel ── */
+	.glass-panel {
+		background: rgba(12, 18, 32, 0.65);
+		border: 1px solid rgba(7, 207, 245, 0.12);
+		border-radius: var(--radius);
+		backdrop-filter: blur(16px) saturate(1.5);
+		-webkit-backdrop-filter: blur(16px) saturate(1.5);
+		box-shadow:
+			0 0 0 1px rgba(7, 207, 245, 0.04) inset,
+			0 4px 32px -4px rgba(0, 0, 0, 0.8),
+			0 0 80px -20px rgba(7, 207, 245, 0.06);
+		transition: border-color 0.25s ease, box-shadow 0.25s ease;
+	}
+
+	.glass-panel:hover {
+		border-color: rgba(7, 207, 245, 0.28);
+		box-shadow:
+			0 0 0 1px rgba(7, 207, 245, 0.08) inset,
+			0 8px 40px -4px rgba(0, 0, 0, 0.9),
+			0 0 60px -10px rgba(7, 207, 245, 0.12);
+	}
+
+	.glass-panel-violet:hover {
+		border-color: rgba(139, 92, 246, 0.35);
+		box-shadow:
+			0 0 0 1px rgba(139, 92, 246, 0.1) inset,
+			0 8px 40px -4px rgba(0, 0, 0, 0.9),
+			0 0 60px -10px rgba(139, 92, 246, 0.15);
+	}
+
+	/* ── Observatory Corner Reticles ── */
+	.obs-reticle {
+		position: relative;
+	}
+	.obs-reticle::before {
+		content: '';
+		position: absolute;
+		top: -1px; left: -1px;
+		width: 10px; height: 10px;
+		border-top: 1.5px solid rgba(7, 207, 245, 0.7);
+		border-left: 1.5px solid rgba(7, 207, 245, 0.7);
+		pointer-events: none;
+		border-radius: 1px 0 0 0;
+	}
+	.obs-reticle::after {
+		content: '';
+		position: absolute;
+		bottom: -1px; right: -1px;
+		width: 10px; height: 10px;
+		border-bottom: 1.5px solid rgba(7, 207, 245, 0.7);
+		border-right: 1.5px solid rgba(7, 207, 245, 0.7);
+		pointer-events: none;
+		border-radius: 0 0 1px 0;
+	}
+
+	/* ── Cyan Glow Pulse ── */
+	.cyan-pulse {
+		animation: cyanPulse 2.8s ease-in-out infinite;
+	}
+
+	@keyframes cyanPulse {
+		0%, 100% { opacity: 0.7; box-shadow: 0 0 0 0 rgba(7, 207, 245, 0.25); }
+		50% { opacity: 1; box-shadow: 0 0 0 6px rgba(7, 207, 245, 0); }
+	}
+
+	/* ── Subtle Scanlines ── */
+	.scanlines {
+		background:
+			repeating-linear-gradient(
+				0deg,
+				transparent,
+				transparent 3px,
+				rgba(0, 0, 0, 0.12) 3px,
+				rgba(0, 0, 0, 0.12) 4px
+			);
+		pointer-events: none;
+	}
+
+	/* ── Floating Orbit Animation ── */
+	@keyframes orbit-slow {
+		from { transform: rotate(0deg) translateX(80px) rotate(0deg); }
+		to   { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
+	}
+	@keyframes orbit-medium {
+		from { transform: rotate(120deg) translateX(60px) rotate(-120deg); }
+		to   { transform: rotate(480deg) translateX(60px) rotate(-480deg); }
+	}
+	.orbit-1 { animation: orbit-slow 14s linear infinite; }
+	.orbit-2 { animation: orbit-medium 10s linear infinite; }
+
+	/* ── Data Flow Lines ── */
+	@keyframes flowRight {
+		0% { transform: scaleX(0); transform-origin: left; }
+		50% { transform: scaleX(1); transform-origin: left; }
+		51% { transform: scaleX(1); transform-origin: right; }
+		100% { transform: scaleX(0); transform-origin: right; }
+	}
+	.data-flow { animation: flowRight 2.5s ease-in-out infinite; }
+
+	/* ── Aurora Drift ── */
+	@keyframes aurora-drift {
+		0% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+		33% { transform: translate(30px, -20px) scale(1.05); opacity: 0.45; }
+		66% { transform: translate(-20px, 15px) scale(0.97); opacity: 0.3; }
+		100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+	}
+	.aurora-1 { animation: aurora-drift 18s ease-in-out infinite; }
+	.aurora-2 { animation: aurora-drift 22s ease-in-out infinite 3s; }
+	.aurora-3 { animation: aurora-drift 26s ease-in-out infinite 6s; }
+
+	/* ── Observatory Eyebrow Tag ── */
+	.obs-eyebrow {
+		@apply inline-flex items-center gap-2 px-3 py-1 rounded font-mono text-[10px] font-medium tracking-widest uppercase;
+		background: rgba(7, 207, 245, 0.08);
+		border: 1px solid rgba(7, 207, 245, 0.2);
+		color: rgba(7, 207, 245, 0.9);
+	}
+
+	/* ── Violet Tag ── */
+	.violet-tag {
+		background: rgba(139, 92, 246, 0.1);
+		border: 1px solid rgba(139, 92, 246, 0.25);
+		color: rgba(167, 139, 250, 0.9);
+	}
+
+	/* ── Constellation Dot ── */
+	.star-dot {
+		background: rgba(7, 207, 245, 0.8);
+		border-radius: 50%;
+		box-shadow: 0 0 6px rgba(7, 207, 245, 0.6);
+	}
+
+	/* ── Node Glow ── */
+	.node-glow {
+		box-shadow:
+			0 0 0 1px rgba(7, 207, 245, 0.3),
+			0 0 12px rgba(7, 207, 245, 0.2),
+			0 0 30px rgba(7, 207, 245, 0.08);
+	}
+
+	/* ── Hover Lift ── */
+	.hover-lift {
+		transition: transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.22s ease;
+	}
+	.hover-lift:hover {
+		transform: translateY(-3px);
+	}
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+	.scanlines { display: none !important; }
+}
