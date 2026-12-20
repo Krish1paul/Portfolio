@@ -310,3 +310,83 @@ export const blogPosts: BlogPost[] = [
 		slug: 'sustainable-building-materials',
 	},
 ];
+
+export type Achievement = {
+	title: string;
+	category: string;
+	metric: string;
+	description: string;
+	iconName: string;
+};
+
+export const achievements: Achievement[] = [
+	{
+		title: 'Quantitative Trading RL Alpha (+9.35%)',
+		category: 'Machine Learning',
+		metric: '+9.35% Alpha',
+		description: 'PPO reinforcement learning agent trained over 100,000 timesteps in Gymnasium, outperforming buy-and-hold across 353-day testing on AAPL.',
+		iconName: 'TrendingUp',
+	},
+	{
+		title: 'Placement Prediction ML Model (88.0% Accuracy)',
+		category: 'Data Science',
+		metric: '0.91 ROC-AUC',
+		description: 'End-to-end Random Forest pipeline achieving 88% accuracy across 215 student profiles with 20 engineered features in Predictify.',
+		iconName: 'ShieldCheck',
+	},
+	{
+		title: 'Aerospace & Satellite Systems Certification',
+		category: 'Engineering',
+		metric: 'India Space Lab',
+		description: 'Completed structured learning and project reports in Rocketry, CanSat/CubeSat, Drone PID tuning, and SimScale Aerodynamics.',
+		iconName: 'Compass',
+	},
+	{
+		title: 'Academic Standing (7.43 CGPA)',
+		category: 'Academics',
+		metric: '7.43 / 10.0',
+		description: 'B.Tech Computer Science Engineering with Data Science specialization at Manipal University Jaipur.',
+		iconName: 'GraduationCap',
+	},
+	{
+		title: 'IEEE Sensors Council Leadership',
+		category: 'Leadership',
+		metric: 'Strategic Media Lead',
+		description: 'Directed digital outreach, data-driven content analytics, and community engagement for IEEE Sensors Council MUJ.',
+		iconName: 'Award',
+	},
+];
+
+export type FutureGoal = {
+	title: string;
+	focus: string;
+	description: string;
+	tags: string[];
+};
+
+export const futureGoals: FutureGoal[] = [
+	{
+		title: 'Autonomous Quantitative Intelligence',
+		focus: 'Reinforcement Learning & Financial AI',
+		description: 'Designing multi-agent reinforcement learning architectures capable of continuous risk-aware portfolio optimization and real-time market adaptation.',
+		tags: ['PPO', 'Multi-Agent RL', 'Low-Latency Systems', 'Market Microstructure'],
+	},
+	{
+		title: 'Neural Forecasting & State-Space Models',
+		focus: 'Deep Predictive Architectures',
+		description: 'Researching hybrid architectures combining attention mechanisms with state-space models (Mamba/S4) for long-horizon scientific and financial time-series.',
+		tags: ['Bi-LSTM', 'Transformers', 'State-Space Models', 'Probabilistic Forecasting'],
+	},
+	{
+		title: 'Scalable Distributed ML Infrastructure',
+		focus: 'Full-Stack MLOps & High-Throughput Inference',
+		description: 'Building resilient cloud-native pipelines capable of serving deep models with sub-10ms latency using FastAPI, Docker, and streaming architectures.',
+		tags: ['FastAPI', 'WebSockets', 'Docker', 'Distributed Inference', 'PyTorch'],
+	},
+	{
+		title: 'Applied Aerospace Autonomous Navigation',
+		focus: 'Robotics & Remote Sensing Telemetry',
+		description: 'Translating computer vision and control algorithms into embedded autonomous systems for drones, CubeSats, and planetary exploration data.',
+		tags: ['PID Controllers', 'GIS', 'Computer Vision', 'Autonomous Navigation'],
+	},
+];

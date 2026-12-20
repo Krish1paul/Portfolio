@@ -1,7 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
-import dynamic from 'next/dynamic';
+import { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import {
@@ -17,20 +16,16 @@ import {
 	CheckCircle,
 } from 'lucide-react';
 import { siteConfig } from '@/lib/constants';
-
-// Dynamically import 3D Hero Scene with SSR disabled for optimal performance & stability
-const HeroScene = dynamic(() => import('@/components/3d/hero-scene'), {
-	ssr: false,
-	loading: () => (
-		<div className="absolute inset-0 bg-[#060A12] flex items-center justify-center pointer-events-none opacity-30">
-			<div className="w-48 h-48 rounded-full border border-cyan-500/20 animate-spin" />
-		</div>
-	),
-});
+import HeroScene from '@/components/3d/hero-scene';
 
 export function HeroSection() {
 	const heroRef = useRef<HTMLElement>(null);
 	const shouldReduceMotion = useReducedMotion();
+	const [mounted, setMounted] = useState(false);
+
+	useEffect(() => {
+		setMounted(true);
+	}, []);
 
 	const { scrollYProgress } = useScroll({
 		target: heroRef,
@@ -57,7 +52,7 @@ export function HeroSection() {
 				style={shouldReduceMotion ? {} : { y: coreZ, opacity: coreOpacity }}
 				className="absolute inset-0 z-0 pointer-events-none"
 			>
-				<HeroScene />
+				{mounted && <HeroScene />}
 			</motion.div>
 
 			{/* Soft ambient gradient overlay to guarantee text legibility */}

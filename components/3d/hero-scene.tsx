@@ -14,26 +14,42 @@ export default function HeroScene() {
 		const container = containerRef.current;
 		if (!canvas || !container) return;
 
+		// ── WebGL Context Loss Handler ──────────────────────────────────────
+		const onContextLost = (e: Event) => {
+			e.preventDefault();
+		};
+		canvas.addEventListener('webglcontextlost', onContextLost, false);
+
 		// ── Three.js Scene, Camera & Renderer ────────────────────────────────
 		const scene = new THREE.Scene();
 		scene.fog = new THREE.FogExp2('#060A12', 0.08);
 
+		const initWidth = container.clientWidth || (typeof window !== 'undefined' ? window.innerWidth : 800);
+		const initHeight = container.clientHeight || (typeof window !== 'undefined' ? window.innerHeight : 600);
+
 		const camera = new THREE.PerspectiveCamera(
 			45,
-			container.clientWidth / container.clientHeight,
+			initWidth / (initHeight || 1),
 			0.1,
 			100
 		);
 		camera.position.set(0, 0, 6.2);
 
-		const renderer = new THREE.WebGLRenderer({
-			canvas,
-			alpha: true,
-			antialias: true,
-			powerPreference: 'high-performance',
-		});
-		renderer.setSize(container.clientWidth, container.clientHeight);
-		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+		let renderer: THREE.WebGLRenderer;
+		try {
+			renderer = new THREE.WebGLRenderer({
+				canvas,
+				alpha: true,
+				antialias: true,
+				powerPreference: 'high-performance',
+			});
+			renderer.setSize(initWidth, initHeight);
+			renderer.setPixelRatio(Math.min(typeof window !== 'undefined' ? window.devicePixelRatio : 1, 1.5));
+		} catch (e) {
+			console.warn('WebGL context creation failed for HeroScene, skipping 3D background:', e);
+			canvas.removeEventListener('webglcontextlost', onContextLost);
+			return;
+		}
 
 		// ── Lights ───────────────────────────────────────────────────────────
 		const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
@@ -207,9 +223,11 @@ export default function HeroScene() {
 		// ── Resize Listener ──────────────────────────────────────────────────
 		const handleResize = () => {
 			if (!container || !renderer) return;
-			camera.aspect = container.clientWidth / container.clientHeight;
+			const w = container.clientWidth || (typeof window !== 'undefined' ? window.innerWidth : 800);
+			const h = container.clientHeight || (typeof window !== 'undefined' ? window.innerHeight : 600);
+			camera.aspect = w / (h || 1);
 			camera.updateProjectionMatrix();
-			renderer.setSize(container.clientWidth, container.clientHeight);
+			renderer.setSize(w, h);
 		};
 
 		window.addEventListener('resize', handleResize);
@@ -217,9 +235,15 @@ export default function HeroScene() {
 		// ── Animation Loop ───────────────────────────────────────────────────
 		let animId = 0;
 		let clock = new THREE.Clock();
+		let isRunning = true;
 
 		const animate = () => {
+			if (!isRunning) return;
 			animId = requestAnimationFrame(animate);
+
+			// Safely verify WebGL context is alive before issuing draw calls
+			if (!renderer || renderer.getContext().isContextLost()) return;
+
 			const delta = clock.getDelta();
 			const elapsed = clock.getElapsedTime();
 
@@ -256,31 +280,51 @@ export default function HeroScene() {
 				camera.lookAt(0, 0, 0);
 			}
 
-			renderer.render(scene, camera);
+			try {
+				renderer.render(scene, camera);
+			} catch (renderErr) {
+				console.warn('HeroScene render warning:', renderErr);
+			}
 		};
 
 		animate();
 
 		return () => {
+			isRunning = false;
 			window.removeEventListener('mousemove', handleMouseMove);
 			window.removeEventListener('resize', handleResize);
-			cancelAnimationFrame(animId);
-			renderer.dispose();
-			innerCoreGeo.dispose();
-			innerCoreMat.dispose();
-			wireframeGeo.dispose();
-			wireframeMat.dispose();
-			octaGeo.dispose();
-			octaMat.dispose();
-			ring1Geo.dispose();
-			ring1Mat.dispose();
-			ring2Geo.dispose();
-			ring2Mat.dispose();
-			ring3Geo.dispose();
-			ring3Mat.dispose();
-			particleGeo.dispose();
-			particleMat.dispose();
-			gridHelper.dispose();
+			canvas.removeEventListener('webglcontextlost', onContextLost);
+			if (animId) cancelAnimationFrame(animId);
+
+			if (renderer) {
+				try {
+					renderer.dispose();
+				} catch (err) {
+					console.warn('HeroScene renderer cleanup warning:', err);
+				}
+			}
+
+			[
+				innerCoreGeo,
+				innerCoreMat,
+				wireframeGeo,
+				wireframeMat,
+				octaGeo,
+				octaMat,
+				ring1Geo,
+				ring1Mat,
+				ring2Geo,
+				ring2Mat,
+				ring3Geo,
+				ring3Mat,
+				particleGeo,
+				particleMat,
+				gridHelper,
+			].forEach((item) => {
+				try {
+					item?.dispose();
+				} catch {}
+			});
 		};
 	}, [shouldReduceMotion]);
 

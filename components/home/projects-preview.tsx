@@ -27,33 +27,75 @@ interface ExtendedProject extends Project {
 	architecture: string[];
 }
 
-const PROJECT_METADATA: Record<
-	string,
+const EXTENDED_PROJECTS: ExtendedProject[] = [
 	{
-		timeframe: string;
-		category: string;
-		metrics: { label: string; value: string }[];
-		architecture: string[];
-	}
-> = {
-	QUANTAI: {
-		timeframe: 'Jan 2025 – Mar 2025',
-		category: 'Deep Learning & Reinforcement Learning',
+		id: 'PRJ-01',
+		title: 'GuardianX',
+		description:
+			'Privacy-first personal cybersecurity risk platform and SOC intelligence engine. Analyzes URLs, messages, and files using multi-vector ML heuristics, external threat feeds, and attack-chain correlation.',
+		image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80',
+		tags: ['FastAPI', 'Python', 'React', 'TypeScript', 'Redis', 'VirusTotal v3', 'scikit-learn'],
+		link: 'https://github.com/Krish1paul/ai-cybersecurity-guardian',
+		repo: 'https://github.com/Krish1paul/ai-cybersecurity-guardian',
+		timeframe: '2025 – 2026',
+		category: 'Security Intelligence & ML',
 		metrics: [
-			{ label: 'DIRECTION ACCURACY', value: '56.64% (QQQ)' },
-			{ label: 'ALPHA GENERATED', value: '+9.35% vs Buy & Hold' },
-			{ label: 'FEATURE PIPELINE', value: '22 Technical & Macro Factors' },
-			{ label: 'RL TRAINING', value: '100,000 Timesteps (PPO)' },
+			{ label: 'TEST SUITE RIGOR', value: '677 / 677 Passed' },
+			{ label: 'THREAT ENRICHMENT', value: 'VirusTotal v3 API' },
+			{ label: 'CORRELATION', value: 'MITRE ATT&CK Chain' },
+			{ label: 'PRIVACY MODEL', value: 'Local Hash Anonymization' },
 		],
 		architecture: [
-			'Built a Bidirectional LSTM model with attention mechanism for stock price direction prediction, achieving 56.64% accuracy on NASDAQ-100 ETF (QQQ) out-of-sample test data.',
-			'Trained a PPO reinforcement learning agent in a custom OpenAI Gymnasium environment across 100,000 timesteps; AAPL agent generated +9.35% alpha over buy-and-hold across a 353-day test period.',
-			'Engineered 22 technical and macroeconomic features (RSI, MACD, Bollinger Bands, ATR, EMA, ADX, VIX) from 5 years of daily OHLCV data for AAPL, MSFT, NVDA, SPY, and QQQ.',
-			'Deployed FastAPI backend with REST and WebSocket endpoints for low-latency streaming and model inference.',
-			'Created an 8-page interactive React analytics dashboard covering live trading signals, portfolio simulation, risk monitors, and statistical performance attribution.',
+			'Built an asynchronous FastAPI ingestion pipeline analyzing URLs, SMS, emails, and file hashes without uploading plaintext payloads to external clouds.',
+			'Engineered multi-vector ML heuristics scoring lexical entropy, obfuscated IP patterns, and structural phishing indicators.',
+			'Integrated MITRE ATT&CK behavioral technique mapping to correlate suspicious artifacts into explainable attack chains.',
+			'Added Redis-backed rate-limiting, query caching, and external VirusTotal v3 threat feed enrichment.',
+			'Verified reliability across 677 automated unit and integration tests covering parsers, scorers, and mock threat feeds.',
 		],
 	},
-	Predictify: {
+	{
+		id: 'PRJ-02',
+		title: 'LegalGuard AI',
+		description:
+			'An AI-powered legal document intelligence platform designed for the Indian legal ecosystem. It analyzes legal documents, identifies potential risks and anomalies, generates actionable suggestions, and explains complex legal language in simple terms.',
+		image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80',
+		tags: ['React', 'TypeScript', 'Python', 'FastAPI', 'AI/LLM Integration'],
+		timeframe: 'Indian Legal Ecosystem',
+		category: 'Legal Document Intelligence',
+		metrics: [
+			{ label: 'CORE ANALYSIS', value: 'AI Document Analysis' },
+			{ label: 'RISK ENGINE', value: 'Contract Risk Heatmap' },
+			{ label: 'DETECTION', value: 'Risk & Anomaly Identification' },
+			{ label: 'CLARITY', value: 'Simplified Explanations' },
+		],
+		architecture: [
+			'AI-powered legal document analysis tailored specifically for Indian legal contracts and regulatory terminology.',
+			'Contract risk and anomaly detection highlighting problematic, ambiguous, or one-sided clauses.',
+			'Contract Risk Heatmap visually mapping risk concentration across document sections for rapid review.',
+			'Actionable recommendations guiding users on clause improvements and practical next steps.',
+			'Simplified legal explanations translating dense statutory and contractual phrasing into plain language.',
+		],
+	},
+	{
+		id: 'PRJ-03',
+		title: 'Predictify',
+		description:
+			'Full-stack AI-powered placement prediction and career readiness platform. Features a Random Forest ML pipeline achieving 88% accuracy and 0.91 ROC-AUC, a 30-question adaptive assessment engine, a rule-based recommendation engine across 6 skill dimensions, and a React frontend with radar charts, PlacementAI chatbot, and admin Recharts visualizations.',
+		image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+		tags: [
+			'Python',
+			'Flask',
+			'scikit-learn',
+			'Random Forest',
+			'React',
+			'Framer Motion',
+			'Recharts',
+			'SQLite',
+			'Tailwind CSS',
+			'joblib',
+		],
+		link: 'https://github.com/Krish1paul/Predictify',
+		repo: 'https://github.com/Krish1paul/Predictify',
 		timeframe: 'Jan 2025 – Present',
 		category: 'Full-Stack ML & Career Intelligence',
 		metrics: [
@@ -70,21 +112,7 @@ const PROJECT_METADATA: Record<
 			'Implemented admin analytics dashboard with 4 interactive Recharts visualizations including placement distribution, employability band trends, and prediction timelines.',
 		],
 	},
-};
-
-const EXTENDED_PROJECTS: ExtendedProject[] = projects.map((p, idx) => {
-	const meta = PROJECT_METADATA[p.title] || {
-		timeframe: '2025',
-		category: 'Machine Learning',
-		metrics: [],
-		architecture: [],
-	};
-	return {
-		...p,
-		id: `PRJ-0${idx + 1}`,
-		...meta,
-	};
-});
+];
 
 // ── 3D Tilt Project Card Component ──────────────────────────────────────────
 function ProjectPortalCard({
@@ -452,7 +480,7 @@ export function ProjectsPreview() {
 				</div>
 
 				{/* Projects Grid */}
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
 					{EXTENDED_PROJECTS.map((project, index) => (
 						<ProjectPortalCard
 							key={project.id}

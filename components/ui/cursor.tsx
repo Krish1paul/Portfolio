@@ -1,9 +1,12 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 
 export function CustomCursor() {
+	const pathname = usePathname();
+	const is3D = Boolean(pathname?.startsWith('/3d'));
 	const shouldReduceMotion = useReducedMotion();
 	const [isVisible, setIsVisible] = useState(false);
 	const [isTouch, setIsTouch] = useState(false);
@@ -28,6 +31,8 @@ export function CustomCursor() {
 	const t3Y = useSpring(mouseY, { damping: 20, stiffness: 170, mass: 0.5 });
 
 	useEffect(() => {
+		if (is3D) return;
+
 		// Strict check for touch or coarse pointer devices
 		if (
 			typeof window !== 'undefined' &&
@@ -75,10 +80,10 @@ export function CustomCursor() {
 			document.removeEventListener('mouseleave', handleMouseLeave);
 			document.removeEventListener('mouseenter', handleMouseEnter);
 		};
-	}, [mouseX, mouseY, isVisible]);
+	}, [is3D, mouseX, mouseY, isVisible]);
 
-	// Never render on touch devices or for users with reduced motion preferences
-	if (isTouch || shouldReduceMotion) return null;
+	// Never render in 3D mode, on touch devices, or for users with reduced motion preferences
+	if (is3D || isTouch || shouldReduceMotion) return null;
 
 	return (
 		<div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden" aria-hidden="true">

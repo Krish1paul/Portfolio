@@ -22,8 +22,8 @@ interface SkillCategoryDef {
 	desc: string;
 	icon: React.ComponentType<{ className?: string }>;
 	color: string;
-	barGradient: string;
-	items: { name: string; level: number }[];
+	accentDot: string;
+	items: string[];
 }
 
 const SKILL_CATEGORIES: SkillCategoryDef[] = [
@@ -34,14 +34,14 @@ const SKILL_CATEGORIES: SkillCategoryDef[] = [
 		desc: 'Statistical modeling, algorithmic estimation & predictive intelligence.',
 		icon: BrainCircuit,
 		color: 'text-cyan-400',
-		barGradient: 'from-cyan-500 to-teal-400',
+		accentDot: 'bg-cyan-400',
 		items: [
-			{ name: 'Machine Learning', level: 85 },
-			{ name: 'Data Analysis', level: 90 },
-			{ name: 'Statistics & Probability', level: 80 },
-			{ name: 'Linear Regression', level: 85 },
-			{ name: 'PCA (Dimensionality Reduction)', level: 75 },
-			{ name: 'Relational Database Management', level: 80 },
+			'Machine Learning',
+			'Data Analysis',
+			'Statistics & Probability',
+			'Linear Regression',
+			'PCA (Dimensionality Reduction)',
+			'Relational Database Management',
 		],
 	},
 	{
@@ -51,14 +51,14 @@ const SKILL_CATEGORIES: SkillCategoryDef[] = [
 		desc: 'Compiled and interpreted languages for computational speed and backend logic.',
 		icon: Code2,
 		color: 'text-violet-400',
-		barGradient: 'from-violet-500 to-cyan-400',
+		accentDot: 'bg-violet-400',
 		items: [
-			{ name: 'Python', level: 92 },
-			{ name: 'C', level: 80 },
-			{ name: 'C++', level: 80 },
-			{ name: 'SQL', level: 85 },
-			{ name: 'JavaScript', level: 75 },
-			{ name: 'Java', level: 70 },
+			'Python',
+			'C',
+			'C++',
+			'SQL',
+			'JavaScript',
+			'Java',
 		],
 	},
 	{
@@ -68,14 +68,14 @@ const SKILL_CATEGORIES: SkillCategoryDef[] = [
 		desc: 'Scientific computation ecosystems, IDEs, and deployment operating systems.',
 		icon: Wrench,
 		color: 'text-teal-400',
-		barGradient: 'from-teal-400 to-emerald-400',
+		accentDot: 'bg-teal-400',
 		items: [
-			{ name: 'Pandas & NumPy', level: 90 },
-			{ name: 'Scikit-Learn', level: 82 },
-			{ name: 'Matplotlib & Data Viz', level: 80 },
-			{ name: 'Jupyter Notebook & VS Code', level: 90 },
-			{ name: 'MySQL Database', level: 80 },
-			{ name: 'Ubuntu / Linux & Git', level: 80 },
+			'Pandas & NumPy',
+			'Scikit-Learn',
+			'Matplotlib & Data Viz',
+			'Jupyter Notebook & VS Code',
+			'MySQL Database',
+			'Ubuntu / Linux & Git',
 		],
 	},
 	{
@@ -85,14 +85,14 @@ const SKILL_CATEGORIES: SkillCategoryDef[] = [
 		desc: 'Analytical diagnosis, cross-functional communication, and engineering leadership.',
 		icon: Users,
 		color: 'text-amber-400',
-		barGradient: 'from-amber-400 to-orange-400',
+		accentDot: 'bg-amber-400',
 		items: [
-			{ name: 'Problem Solving & Algorithmic Logic', level: 90 },
-			{ name: 'Quantitative Data Storytelling', level: 88 },
-			{ name: 'Technical Media Strategy (IEEE)', level: 85 },
-			{ name: 'AI Development Workflow', level: 80 },
-			{ name: 'Collaborative Team Leadership', level: 85 },
-			{ name: 'Professional English Communication', level: 95 },
+			'Problem Solving & Algorithmic Logic',
+			'Quantitative Data Storytelling',
+			'Technical Media Strategy (IEEE)',
+			'AI Development Workflow',
+			'Collaborative Team Leadership',
+			'Professional English Communication',
 		],
 	},
 ];
@@ -163,51 +163,39 @@ export function SkillsPreview() {
 										{cat.desc}
 									</p>
 
-									{/* Skill Energy Meters */}
-									<div className="space-y-4">
-										{cat.items.map((skill, sIdx) => {
-											const isHovered = hoveredSkill === skill.name;
+									{/* Skill Capability List (no percentages) */}
+									<div className="space-y-2.5">
+										{cat.items.map((skillName, sIdx) => {
+											const isHovered = hoveredSkill === skillName;
 											return (
-												<div
-													key={skill.name}
-													onMouseEnter={() => setHoveredSkill(skill.name)}
+												<motion.div
+													key={skillName}
+													initial={{ opacity: 0, x: -8 }}
+													whileInView={{ opacity: 1, x: 0 }}
+													viewport={{ once: true }}
+													transition={{ duration: 0.4, delay: sIdx * 0.05, ease: 'easeOut' }}
+													onMouseEnter={() => setHoveredSkill(skillName)}
 													onMouseLeave={() => setHoveredSkill(null)}
-													className="space-y-1.5 group/skill cursor-default"
+													className={`flex items-center justify-between px-3 py-2.5 rounded-lg border transition-all duration-200 cursor-default font-mono text-xs ${
+														isHovered
+															? 'bg-cyan-500/10 border-cyan-500/35 text-cyan-200'
+															: 'bg-white/[0.02] border-white/[0.06] text-slate-300'
+													}`}
 												>
-													<div className="flex items-center justify-between font-mono text-xs">
-														<span
-															className={`flex items-center gap-1.5 transition-colors duration-200 ${
-																isHovered ? 'text-cyan-300 font-semibold' : 'text-slate-300'
+													<span className="flex items-center gap-2">
+														<ChevronRight
+															className={`w-3.5 h-3.5 transition-transform ${
+																isHovered ? 'translate-x-0.5 text-cyan-400' : 'text-slate-600'
 															}`}
-														>
-															<ChevronRight
-																className={`w-3 h-3 transition-transform ${
-																	isHovered ? 'translate-x-0.5 text-cyan-400' : 'text-slate-600'
-																}`}
-															/>
-															{skill.name}
-														</span>
-														<span className="text-slate-400 font-semibold">
-															{skill.level}%
-														</span>
-													</div>
-
-													{/* Energy Progress Track & Bar */}
-													<div className="h-1.5 w-full rounded-full bg-white/[0.05] overflow-hidden border border-white/[0.03] relative">
-														<motion.div
-															className={`h-full rounded-full bg-gradient-to-r ${cat.barGradient}`}
-															initial={{ width: 0 }}
-															whileInView={{ width: `${skill.level}%` }}
-															viewport={{ once: true }}
-															transition={{ duration: 0.9, delay: sIdx * 0.08, ease: 'easeOut' }}
-															style={{
-																boxShadow: isHovered
-																	? '0 0 10px rgba(7, 207, 245, 0.7)'
-																	: 'none',
-															}}
 														/>
-													</div>
-												</div>
+														<span className={isHovered ? 'font-semibold' : ''}>{skillName}</span>
+													</span>
+													<span
+														className={`w-1.5 h-1.5 rounded-full transition-opacity ${cat.accentDot} ${
+															isHovered ? 'opacity-100' : 'opacity-45'
+														}`}
+													/>
+												</motion.div>
 											);
 										})}
 									</div>
@@ -216,7 +204,7 @@ export function SkillsPreview() {
 								{/* Card Telemetry Footer */}
 								<div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between font-mono text-[10px] text-slate-500">
 									<span>CAPACITY: OPTIMAL</span>
-									<span className="text-cyan-400/80">ACCURACY: 98.4%</span>
+									<span className="text-cyan-400/80">STATUS: VERIFIED</span>
 								</div>
 							</motion.div>
 						);

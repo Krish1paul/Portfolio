@@ -1,10 +1,15 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { Linkedin, Github, Twitter, Phone, Mail, MessageSquare, Telescope, ArrowUp } from 'lucide-react';
 import { siteConfig } from '@/lib/constants';
 
 export function Footer() {
+	const pathname = usePathname();
+	const is3D = Boolean(pathname?.startsWith('/3d'));
 	const currentYear = new Date().getFullYear();
+
+	if (is3D) return null;
 
 	const socialLinks = [
 		{ icon: <Mail className="h-4 w-4" />, href: siteConfig.links.email, label: 'Email' },

@@ -8,13 +8,16 @@ import { CustomCursor } from '@/components/ui/cursor';
 import { ObservatoryBackground } from '@/components/ui/observatory-background';
 
 export const metadata: Metadata = {
-	title: "Krish Paul — Data Observatory",
+	title: "Krish Paul — Odyssey (Data Observatory)",
 	description: "Krish Paul — CS & Data Science student specializing in Machine Learning, predictive analytics, and full-stack development. Explore projects, skills, and achievements.",
 	keywords: ["Krish Paul", "Data Science", "Machine Learning", "Portfolio", "Computer Science", "Manipal University Jaipur"],
 	openGraph: {
-		title: "Krish Paul — Data Observatory",
+		title: "Krish Paul — Odyssey (Data Observatory)",
 		description: "Explore Krish Paul's portfolio: ML models, data pipelines, and engineering work.",
 		type: "website",
+	},
+	icons: {
+		icon: '/favicon.png',
 	},
 };
 
@@ -25,7 +28,14 @@ export default function RootLayout({
 }) {
 	return (
 		<html lang="en" suppressHydrationWarning>
-			<link rel="shortcut icon" href="https://cdn-icons-png.freepik.com/256/12539/12539811.png" type="image/x-icon" />
+			<head>
+				<link rel="preconnect" href="https://fonts.googleapis.com" />
+				<link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+				<link
+					rel="stylesheet"
+					href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@500;700;800;900&display=swap"
+				/>
+			</head>
 			<body>
 				<ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
 					<CustomCursor />

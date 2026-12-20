@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import { useReducedMotion } from 'framer-motion';
 
 interface Star {
@@ -40,6 +41,8 @@ const AURORA_DEFS: Array<{cx: number; cy: number; rx: number; ry: number; color:
 ];
 
 export function ObservatoryBackground() {
+	const pathname = usePathname();
+	const is3D = Boolean(pathname?.startsWith('/3d'));
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const shouldReduceMotion = useReducedMotion();
 	const animRef = useRef<number>(0);
@@ -47,6 +50,7 @@ export function ObservatoryBackground() {
 	const auroraRef = useRef<AuroraBlob[]>([]);
 
 	useEffect(() => {
+		if (is3D) return;
 		const canvas = canvasRef.current;
 		if (!canvas) return;
 		const ctx = canvas.getContext('2d');
@@ -191,7 +195,9 @@ export function ObservatoryBackground() {
 			window.removeEventListener('resize', resize);
 			cancelAnimationFrame(animRef.current);
 		};
-	}, [shouldReduceMotion]);
+	}, [is3D, shouldReduceMotion]);
+
+	if (is3D) return null;
 
 	return (
 		<canvas

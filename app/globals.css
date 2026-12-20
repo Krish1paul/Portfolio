@@ -2,7 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+.font-editorial {
+	font-family: 'Playfair Display', Georgia, serif;
+}
 
 @layer base {
 	:root {
@@ -248,6 +252,102 @@
 	.hover-lift:hover {
 		transform: translateY(-3px);
 	}
+}
+
+/* ── Phase 2: Signature Editorial Typographic Reveal ── */
+@keyframes wordmarkMaskReveal {
+	0% {
+		transform: translateY(105%);
+		opacity: 0.15;
+	}
+	20% {
+		opacity: 1;
+	}
+	100% {
+		transform: translateY(0%);
+		opacity: 1;
+	}
+}
+
+@keyframes editorialFadeUp {
+	0% {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes editorialFadeIn {
+	0% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+.animate-hero-wordmark {
+	animation: wordmarkMaskReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+	will-change: transform;
+	backface-visibility: hidden;
+	-webkit-font-smoothing: antialiased;
+}
+
+.animate-hero-statement {
+	animation: editorialFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+	will-change: transform, opacity;
+}
+
+.animate-hero-nav {
+	animation: editorialFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both;
+	will-change: opacity;
+}
+
+.animate-hero-bottom {
+	animation: editorialFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+	will-change: transform, opacity;
+}
+
+.animate-hero-ribbon {
+	animation: editorialFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both;
+	will-change: opacity;
+}
+
+/* Scoped edge-to-edge reset for /3d Classic page (unlayered for full precedence) */
+html.classic-3d-route,
+html.classic-3d-route body {
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	padding: 0;
+	background-color: #F2F2F2;
+	overflow-x: clip;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+html.classic-3d-route main {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	overflow-x: clip;
+}
+
+html.classic-3d-route::-webkit-scrollbar,
+html.classic-3d-route body::-webkit-scrollbar,
+html.classic-3d-route *::-webkit-scrollbar {
+	display: none !important;
+	width: 0 !important;
+	height: 0 !important;
+}
+
+html.classic-3d-route .pin-spacer {
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
 }
 
 /* Reduced Motion */

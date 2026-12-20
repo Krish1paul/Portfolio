@@ -77,11 +77,20 @@ const config: Config = {
 					'0%': { transform: 'rotate(0deg)' },
 					'100%': { transform: 'rotate(360deg)' },
 				},
+				'marquee-loop': {
+					'0%': { transform: 'translateX(0%)' },
+					'100%': { transform: 'translateX(-50%)' },
+				},
 			},
 			animation: {
 				'scanline': 'scanline 8s linear infinite',
 				'blink': 'blink 1.2s step-start infinite',
 				'radar': 'radar 12s linear infinite',
+				'marquee-loop': 'marquee-loop 25s linear infinite',
+			},
+			fontFamily: {
+				display: ['"Plus Jakarta Sans"', '"Space Grotesk"', 'system-ui', 'sans-serif'],
+				'mono-meta': ['"IBM Plex Mono"', '"JetBrains Mono"', 'monospace'],
 			},
 		},
 	},
